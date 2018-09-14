@@ -16,7 +16,7 @@ There is currently only one type of CRM configuration file, but plans for furthe
 
 Loosely stated, we have configuration for a scenario using the default annealer (discussed later).  This annealer needs values for Starting temperature, cooling factor, and maximum iterations defined.  It also needs to be told the type of solution explorer it needs to use.  We choose a "DumbSolutionExplorer", and give it a name that the annealer can reference it with.  
 
-When run this, annealer will use the "validConfig" solution explorer to seek optimised solutions for a DumbSolutionExplorer, iterating 5 times, starting with a temperature of 10, and cooling that temperature by 0.99 on each iteration. 
+When run, this annealer will use the "validConfig" solution explorer to seek optimised solutions for a DumbSolutionExplorer, iterating 5 times, starting with a temperature of 10, and cooling that temperature by 0.99 on each iteration. 
 
 Things can get a lot more complex.  In fact, if it's something you would reasonably want to re-configure, the CRM approach is that you'll be able to. To give you an idea of how richly configured a scenario can be, here's an example that we won't describe just yet: 
 
