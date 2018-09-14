@@ -1,0 +1,1 @@
+CRM's configuration model is one of 'convention over configuration'. A configuration file can be very small, if you're happy to accept default settings by not supplying a configuration item.  
