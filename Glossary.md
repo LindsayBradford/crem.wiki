@@ -1,0 +1,9 @@
+Being a scientific modeling tool, the CRM is full of terms that aren't used in common conversation. Below is a glossary of these terms:
+
+* **Annealer:**  The CRM uses simulated annealing for its computational optimisation of catchment resilience solutions. Simulated annealing seeks optimal global solutions by avoiding local optima (getting stuck) through a mechanism of cooling over time. Initially, it accepts bad solutions, but as time progresses becomes gradually less likely to accept any bad solutions it finds as it explores the solution-space. Annealing doesn't guarantee a 'best' solution, but can reasonably be expected to find a near-best solution in a reasonable time-frame. 
+* **Optimisation:** In the CRM context, this is computational optimisation, seeking a 'near-best' solution to catchment resilience based on how the modeler was configured (see Annealer).
+* **Run:** A run is a (potentially duplicate) complete annealing optimisation for a scenario.  Several duplicates may be asked for as a mechanism to asses how well the annealer is converging to consistent solutions.
+* **Scenario:**  A scenario is a particular, re-executable model of a catchment resilience optimisation.  A scenario consists of a number of duplicate 'runs' of an optimisation. As a group, the runs in a scenario can be used to gauge how well a single scenario converges to a particular solution.
+* **Solution Explorer:** A solution explorer is used by an annealer to explore and assess how well any particular solution to a given problem does. Off this assessment, an annealer can decide to keep or discard a particular change that altered a solution's assessment. In most annealing systems, the solution explorer is an embedded, hard-coded part of an annealing algorithm.  Given the desire to flexibly explore both single-object and multi-objective optimisations, the CRM draws out solution explorers as their own separate abstraction.  
+
+ 
