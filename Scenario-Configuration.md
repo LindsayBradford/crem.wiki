@@ -1,8 +1,16 @@
-CRM's configuration model is one of '[convention over configuration](https://en.wikipedia.org/wiki/Convention_over_configuration)'. A configuration file can be very small, if you're happy to accept default settings by not supplying a configuration item.  
+CREM's configuration model is one of '[convention over configuration](https://en.wikipedia.org/wiki/Convention_over_configuration)'. A configuration file can be very small, if you're happy to accept default settings by not supplying a configuration item.  
 
 CRM configuration files are expressed in the [TOML standard](https://github.com/toml-lang/toml).  If you're familiar with Windows INI files, TOML is a close cousin, with all the nasties of typical INI files removed. 
 
-There is currently only one type of CRM configuration file, but plans for further types as the tool matures.  Currently a full model scenario is defined with a single config file.  Below is an example minimal configuration describing a scenario:
+There are currently two types of CRM configuration file. Each type is described in the following sub-sections.
+
+## Server Configuration
+
+<TBD>
+
+## Scenario Configuration
+
+Currently a full model scenario is defined with a single config file.  Below is an example minimal configuration describing a scenario:
 
     [[SolutionExplorers]]
     Type = "DumbSolutionExplorer"
