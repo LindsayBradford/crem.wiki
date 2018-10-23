@@ -1,12 +1,20 @@
 CREM's configuration model is one of '[convention over configuration](https://en.wikipedia.org/wiki/Convention_over_configuration)'. A configuration file can be very small, if you're happy to accept default settings by not supplying a configuration item.  
 
-CRM configuration files are expressed in the [TOML standard](https://github.com/toml-lang/toml).  If you're familiar with Windows INI files, TOML is a close cousin, with all the nasties of typical INI files removed. 
+CREM configuration files are expressed in the [TOML standard](https://github.com/toml-lang/toml).  If you're familiar with Windows INI files, TOML is a close cousin, with all the nasties of typical INI files removed. 
 
-There are currently two types of CRM configuration file. Each type is described in the following sub-sections.
+There are currently two types of CREM configuration file. Each type is described in the following sub-sections.
 
 ## Server Configuration
 
-<TBD>
+    ApiPort = 9090
+    AdminPort = 9091
+    CacheMaximumAgeInSeconds = 5
+    JobQueueLength = 5
+
+    [[Loggers]]
+    Name = "DefaultServerLogger" 
+    [Loggers.LogLevelDestinations]
+    Debugging = "StandardOutput"   # "Discarded"  (Default) | "StandardOutput" | "StandardError"
 
 ## Scenario Configuration
 
