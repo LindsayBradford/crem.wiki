@@ -18,7 +18,7 @@ There are currently two types of CREM configuration file, "Server Configuration"
 
 When CREM is supplied server configuration, it runs as a [RESTful](https://en.wikipedia.org/wiki/Representational_state_transfer) service, offering a URL-based API, allowing web-based applications to submit and manage scenarios (see scenario configuration below) as "Jobs". Jobs are best viewed as a "container" that manages the life-cycle of a scenario. 
 
-Server Configruation items are described in more detail below:> 
+Server Configruation items are described in more detail below:
 
 #### ApiPort and AdminPort
 
