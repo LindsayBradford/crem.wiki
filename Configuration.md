@@ -16,7 +16,13 @@ There are currently two types of CREM configuration file, "Server Configuration"
     [Loggers.LogLevelDestinations]
     Debugging = "StandardOutput"   # "Discarded"  (Default) | "StandardOutput" | "StandardError"
 
-When CREM is supplied server configuration, it runs as a [RESTful](https://en.wikipedia.org/wiki/Representational_state_transfer) service, offering a URL-based API, allowing web-based applications to submit and manage scenarios (see scenario configuration below) as "Jobs". Separate ports are configurable for Admin calls versus API calls (described in more detail below).  This allows administrators of the service to apply different security policies to managing the running service if necessary.
+When CREM is supplied server configuration, it runs as a [RESTful](https://en.wikipedia.org/wiki/Representational_state_transfer) service, offering a URL-based API, allowing web-based applications to submit and manage scenarios (see scenario configuration below) as "Jobs". Jobs are best viewed as a "container" that manages the life-cycle of a scenario. 
+
+Server Configruation items are described in more detail below:> 
+
+#### ApiPort and AdminPort
+
+Separate ports are configurable for Admin calls versus API calls (described in more detail below).  This allows administrators of the service to apply different security policies to managing the running service if necessary.
 
 #### CacheMaximumAgeInSeconds
 
