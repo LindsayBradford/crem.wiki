@@ -32,7 +32,7 @@ For any responses that are would benefit from client-side caching, the config it
 
 The server also allows the job queue length to be modified.  By default a job queue length of 1 is applicable, meaning that attempts to add a 2nd job while one is still running will see the server respond with "server busy". 
 
-The CREM server runs only a single job at a time, given that a job may specify a scenario that in turn, may have several concurrent runs going.  If an administrator is expecting congestion in terms of job submission, increasing this config item's value would at least allow the server to cache incoming job requests.  
+The CREM server runs only a single job at a time, given that a job may specify a scenario that in turn, may have several concurrent runs going.  If an administrator is expecting congestion in terms of job submission, increasing this config item's value would allows the server to cache incoming job requests.  
 
 ## Scenario Configuration
 
