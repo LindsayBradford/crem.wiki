@@ -2,19 +2,33 @@ CREM's configuration model is one of '[convention over configuration](https://en
 
 CREM configuration files are expressed in the [TOML standard](https://github.com/toml-lang/toml).  If you're familiar with Windows INI files, TOML is a close cousin, with all the nasties of typical INI files removed. 
 
-There are currently two types of CREM configuration file. Each type is described in the following sub-sections.
+There are currently two types of CREM configuration file, "Server Configuration" and "Scenario Configuration" Each type is described in the following sub-sections.
 
 ## Server Configuration
 
-    ApiPort = 9090
-    AdminPort = 9091
-    CacheMaximumAgeInSeconds = 5
-    JobQueueLength = 5
+    ApiPort = 9090  # Default port: 2020
+    AdminPort = 9091 # Default port: 2021
+    CacheMaximumAgeInSeconds = 5 # Default: 10 seconds
+    JobQueueLength = 5  # Default queue length: 1
 
     [[Loggers]]
     Name = "DefaultServerLogger" 
     [Loggers.LogLevelDestinations]
     Debugging = "StandardOutput"   # "Discarded"  (Default) | "StandardOutput" | "StandardError"
+
+When CREM is supplied server configuration, it runs as a [RESTful](https://en.wikipedia.org/wiki/Representational_state_transfer) service, offering a URL-based API, allowing web-based applications to submit and manage scenarios (see scenario configuration below) as "Jobs". Separate ports are configurable for Admin calls versus API calls (described in more detail below).  This allows administrators of the service to apply different security policies to managing the running service if necessary.
+
+#### CacheMaximumAgeInSeconds
+
+For any responses that are would benefit from client-side caching, the config item "CacheMaximumAgeInSeconds" allows the CREM server to report to clients how long to cache results client-side before considering them stale.
+
+#### JobQueueLength
+
+The server also allows the lob job queue length to be modified.  By default a job queue length of 1 is applicable, meaning that attempts to add a 2nd job while one is still running will see the server respond with "server busy". The server runs only a single job at a time, given that a job may specify a scenario that in turn, may have several concurrent runs.  If an administrator is expecting congestion in terms of job submission, increasing this config item's value would at least allow the server to cache incoming job requests.    
+
+### API Interface
+
+### Admin Interface
 
 ## Scenario Configuration
 
@@ -88,3 +102,5 @@ Things can get a lot more complex.  In fact, if it's something you would reasona
 	MaximumIterations = 2_000 # 2000
 	SolutionExplorer = "DoraTheExplorer"
 	EventNotifier = "Concurrent"  # "Synchronous" | Concurrent"
+
+## Logging Configuration
