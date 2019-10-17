@@ -38,73 +38,64 @@ The CREM server runs only a single job at a time, given that a job may specify a
 
 Currently a full model scenario is defined with a single config file.  Below is an example minimal configuration describing a scenario:
 
-    [[SolutionExplorers]]
-    Type = "DumbSolutionExplorer"
-    Name = "validConfig"
-     
+    [scenario]
+    Name = "Minimal Valid Scenario"
+
     [Annealer]
-    StartingTemperature = 10.0
-    CoolingFactor =  0.99
-    MaximumIterations = 5
-    SolutionExplorer = "validConfig"
+    Type="Kirkpatrick"
 
-Loosely stated, we have configuration for a scenario using the default annealer (discussed later).  This annealer needs values for Starting temperature, cooling factor, and maximum iterations defined.  It also needs to be told the type of solution explorer it needs to use.  We choose a "DumbSolutionExplorer", and give it a name that the annealer can reference it with.  
+    [Model]
+    Type="CatchmentModel"
 
-When run, this annealer will use the "validConfig" solution explorer to seek optimised solutions for a DumbSolutionExplorer, iterating 5 times, starting with a temperature of 10, and cooling that temperature by 0.99 on each iteration. 
+This scenario requires a mandatory name, the type of annealer to use in the scenario, and the type of underlying model to explore with the annealer specified. In our example, we specify the the default single-objective annealer called "Kirkpatrick" (discussed later), and an internal testing model, called "DumbModel".
 
-Things can get a lot more complex.  In fact, if it's something you would reasonably want to re-configure, the CRM approach is that you'll be able to. To give you an idea of how richly configured a scenario can be, here's an example that we won't describe just yet: 
+Though this minimal configuration is "valid", it won't allow the explorer to do anything useful. This minimal configuration deliberately spins up an annealer that does no run-time work. The general approach of convention over configuration is that we don't specify configuration if we're willing to accept the default (conventional) value. There's essentially no "default" we can realistically set for configuring an annealer. The parameters to annealing need to be considered carefully.
 
-	ScenarioName = "Example Rich Valid Configuration"
-	RunNumber = 2
-	MaximumConcurrentRunNumber = 2
+Things can get a lot more complex.  In fact, if it's something you would reasonably want to re-configure, the program's aim is that you'll be able to. To give you an idea of how richly configured a scenario can be, here's the default scenario that currently ships with the deployable version of the CREM explorer for the core "CatchmentModel": 
 
-	[[Loggers]]
-	Name = "HumanAudienceLogger"
+    [Scenario]
+    Name = "Default Scenario"
+    OutputPath = "output"
+    OutputType = "EXCEL"  # "CSV" (default) | "JSON" | "EXCEL"
+    [Scenario.Reporting]
+    ReportEveryNumberOfIterations = 10_000
+    [Scenario.Reporting.LogLevelDestinations]
+    Annealer = "StandardOutput"
+    Debugging = "Discarded"   # "Discarded"  (Default) | "StandardOutput" | "StandardError"
+    #Debug = "StandardOutput"
+    #Model = "StandardOutput"
 
-	[[Loggers]]
-	Name = "MachineAudienceLogger"
-	Type = "BareBones"
-	Formatter = "JSON"
-	[Loggers.LogLevelDestinations]
-	Annealing = "Discarded"
+    [Annealer]
+    Type = "Kirkpatrick"
+    [Annealer.Parameters]
+    DecisionVariable = "SedimentVsCost"
+    StartingTemperature = 10_000.0
+    CoolingFactor = 0.999
+    MaximumIterations = 1_000_000
 
-	[[Loggers]]
-	Name = "FullyDescribedButDiscardedLogger"
-	Type = "NativeLibrary"          # "NativeLibrary" (default) | "BareBones"
-	Formatter = "NameValuePair"     # "JSON" | "NameValuePair" | "RawMessage" (default)
-	[Loggers.LogLevelDestinations]
-	Debugging = "StandardError"     # "Discarded"  (Default) | "StandardOutput" | "StandardError"
-	Information = "StandardOutput"  # "Discarded"  | "StandardOutput"  (Default) | "StandardError"
-	Warnings = "StandardOutput"     # "Discarded"  | "StandardOutput"  (Default) | "StandardError"
-	Errors = "StandardError"        # "Discarded"  | "StandardOutput" | "StandardError" (Default)
-	Annealing = "Discarded"         # "Discarded"  | "StandardOutput" (Default) | "StandardError"
+    [Model]
+    Type = "CatchmentModel"
+    [Model.Parameters]
+    #SedimentProductionDecisionWeight = 0.5             # 0.5 (default)
+    #ImplementationCostDecisionWeight = 0.5             # 0.5 (default)
 
-	[[AnnealingObservers]]
-	Type = "MessageObserver" # "AttributeObserver" | "MessageObserver" (default)
-	IterationFilter = "EveryNumberOfIterations" # "EveryNumberOfIterations" | "EveryElapsedSeconds" | "EveryPercentileOfFinishedIterations"
-	NumberOfIterations = 200 # 200
+    DataSourcePath = "input/Laidley_data_v1_5.xlsx"
 
-	[[AnnealingObservers]]
-	Type = "AttributeObserver"
-	Logger = "MachineAudienceLogger"
-	IterationFilter = "EveryElapsedSeconds" # "EveryNumberOfIterations" | "EveryElapsedSeconds" | "EveryPercentileOfFinishedIterations" (default)
-	SecondsBetweenEvents = 1
+    BankErosionFudgeFactor = 0.0005     # 5 * 10^(-4) (default)  -- Min = 10^(-4), Max = 5*10^(-4)
+    WaterDensity = 1.0                  # 1 t/m^3 (default)
+    LocalAcceleration = 9.81            # 9.81 m/s^2 (default)
+    GullyCompensationFactor = 0.5       # 0.5 (default)
+    SedimentDensity = 1.5               # (1.5 t/m^3 default)
+    SuspendedSedimentProportion = 0.5   # 0.5 (default)
+    YearsOfErosion = 100                # 100.0 (default)
 
-	[[AnnealingObservers]]
-	Type = "MessageObserver" # "AttributeObserver" | "MessageObserver" (default)
-	IterationFilter = "EveryPercentileOfFinishedIterations" # "EveryNumberOfIterations" | "EveryElapsedSeconds" | "EveryPercentileOfFinishedIterations"
-	PercentileOfIterations = 10.0
+    RiparianRevegetationCostPerKilometer = 24000.0          # 24,000 (default)
+    RiparianBufferVegetationProportionTarget = 0.75         # 0.75 (default)
+    GullyRestorationCostPerKilometer = 44000.0              # 44,000 (default)
+    GullySedimentReductionTarget = 0.8                      # 0.8 (default)
+    HillSlopeRestorationCostPerKilometerSquared = 200_000.0 # 200_000.0 (default)
+    HillSlopeBevegetationProportionTarget = 0.75            # 0.75 (default)
 
-	[[SolutionExplorers]]
-	Type = "DumbSolutionExplorer"
-	Name = "DoraTheExplorer"
-
-	[Annealer]
-	Type = "ElapsedTimeTracking"  # "ElapsedTimeTracking" (default) | "Simple"
-	StartingTemperature = 50.0 #50
-	CoolingFactor =  0.995  # 0.995
-	MaximumIterations = 2_000 # 2000
-	SolutionExplorer = "DoraTheExplorer"
-	EventNotifier = "Concurrent"  # "Synchronous" | Concurrent"
+As the project progresses, documentation on configuration of scenarios will be expanded to better describe what the above configuration does. Yes, this is placeholder text!
 
 ## Logging Configuration
