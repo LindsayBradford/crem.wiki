@@ -2,7 +2,7 @@ CREM's configuration model is one of '[convention over configuration](https://en
 
 CREM configuration files are expressed in the [TOML standard](https://github.com/toml-lang/toml).  If you're familiar with Windows INI files, TOML is a close cousin, with all the nasties of typical INI files removed. 
 
-There are currently two types of CREM configuration file, "Server Configuration" and "Scenario Configuration" Each type is described in the following sub-sections.
+<!-- There are currently two types of CREM configuration file, "Server Configuration" and "Scenario Configuration" Each type is described in the following sub-sections.
 
 ## Server Configuration
 
@@ -33,7 +33,7 @@ For any responses that are would benefit from client-side caching, the config it
 The server also allows the job queue length to be modified.  By default a job queue length of 1 is applicable, meaning that attempts to add a 2nd job while one is still running will see the server respond with "server busy". 
 
 The CREM server runs only a single job at a time, given that a job may specify a scenario that in turn, may have several concurrent runs going.  If an administrator is expecting congestion in terms of job submission, increasing this config item's value would allows the server to cache incoming job requests.  
-
+-->
 ## Scenario Configuration
 
 Currently a full model scenario is defined with a single config file.  Below is an example minimal configuration describing a scenario:
